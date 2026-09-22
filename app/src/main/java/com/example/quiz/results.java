@@ -1,0 +1,104 @@
+package com.example.quiz;
+
+import android.content.Intent;
+import android.database.Cursor;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.widget.Button;
+import android.widget.TableLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class results extends AppCompatActivity {
+
+    private TableLayout tableLayout;
+    private Button ex1;
+    private Dbhelper dbhelper;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_results);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        tableLayout = findViewById(R.id.tb);
+        dbhelper = new Dbhelper(this);
+        ex1 = findViewById(R.id.tb11);
+
+        ex1.setOnClickListener(v -> {
+            Intent i3 = new Intent(results.this, menu.class);
+            startActivity(i3);
+        });
+
+        loadResults();
+    }
+
+    private void loadResults() {
+        Cursor cursor = dbhelper.getResultsForLoggedInUser();
+
+        if (cursor == null || cursor.getCount() == 0) {
+            Toast.makeText(this, "No results found for logged-in user", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        tableLayout.removeAllViews();
+
+        // Header
+        TableRow headerRow = new TableRow(this);
+        headerRow.setPadding(16, 16, 16, 16);
+
+        TextView usernameHeader = new TextView(this);
+        usernameHeader.setText("Username");
+        usernameHeader.setTextSize(18);
+        usernameHeader.setPadding(32, 16, 32, 16);
+        usernameHeader.setGravity(Gravity.CENTER);
+        usernameHeader.setTypeface(null, android.graphics.Typeface.BOLD);
+
+        TextView scoreHeader = new TextView(this);
+        scoreHeader.setText("Score");
+        scoreHeader.setTextSize(18);
+        scoreHeader.setPadding(32, 16, 32, 16);
+        scoreHeader.setGravity(Gravity.CENTER);
+        scoreHeader.setTypeface(null, android.graphics.Typeface.BOLD);
+
+        headerRow.addView(usernameHeader);
+        headerRow.addView(scoreHeader);
+        tableLayout.addView(headerRow);
+
+        // Data rows
+        while (cursor.moveToNext()) {
+            String username = cursor.getString(0);
+            int score = cursor.getInt(1);
+
+            TableRow row = new TableRow(this);
+
+            TextView userText = new TextView(this);
+            userText.setText(username);
+            userText.setPadding(32, 16, 32, 16);
+            userText.setGravity(Gravity.CENTER);
+
+            TextView scoreText = new TextView(this);
+            scoreText.setText(score + " %");
+            scoreText.setPadding(32, 16, 32, 16);
+            scoreText.setGravity(Gravity.CENTER);
+
+            row.addView(userText);
+            row.addView(scoreText);
+
+            tableLayout.addView(row);
+        }
+
+        cursor.close();
+    }
+}

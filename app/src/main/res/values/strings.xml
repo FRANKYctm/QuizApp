@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">QUIZ</string>
+    <string name="quiz_way">THE QUIZ WAY</string>
+    <string name="slogan">🧠 Test. Learn. Repeat!</string>
+    <string name="username">username</string>
+    <string name="password">password</string>
+    <string name="login">LOGIN</string>
+    <string name="reg">not a member? sign up.</string>
+    <string name="foot">© Franky 2026</string>
+    <string name="admin">Admin Login</string>
+    <string name="reg_page">WELCOME TO THE REGISTRATION PAGE</string>
+    <string name="USN">Username</string>
+    <string name="ps">Password</string>
+</resources>
