@@ -31,6 +31,8 @@
         android:background="@drawable/input_field"
         android:drawableStart="@drawable/user"
         android:hint="Username"
+        android:singleLine="true"
+        android:maxLines="1"
         android:padding="12dp"
         android:textColor="#000000"
         android:textSize="18sp"

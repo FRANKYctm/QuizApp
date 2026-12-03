@@ -21,6 +21,7 @@ public class results extends AppCompatActivity {
     private TableLayout tableLayout;
     private Button ex1;
     private Dbhelper dbhelper;
+    private TextView feedbackText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,9 +33,18 @@ public class results extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
         tableLayout = findViewById(R.id.tb);
         dbhelper = new Dbhelper(this);
         ex1 = findViewById(R.id.tb11);
+        feedbackText = findViewById(R.id.feedback);
+        String feedback =
+                getIntent().getStringExtra("feedback");
+
+        if(feedback != null)
+        {
+            feedbackText.setText(feedback);
+        }
 
         ex1.setOnClickListener(v -> {
             Intent i3 = new Intent(results.this, menu.class);

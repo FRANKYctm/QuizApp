@@ -18,14 +18,17 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class quiz extends AppCompatActivity {
 
-    private TextView questionTextView,tim;
+    private TextView questionTextView, tim;
     private RadioGroup optionsRadioGroup;
     Button nextButton;
     private String[][] questions;
     private int[] correctAnswers;
     private int currentQuestionIndex = 0;
-    private int score = 0,scores=0;
-    String username ;
+    private int score = 0, scores = 0;
+    String username;
+
+    private CountDownTimer countDownTimer;   // keep reference to timer
+    private boolean submitted = false;       // prevent duplicate submissions
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +40,7 @@ public class quiz extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
         // Initialize views
         questionTextView = findViewById(R.id.edd1);
         optionsRadioGroup = findViewById(R.id.rgg);
@@ -52,14 +56,15 @@ public class quiz extends AppCompatActivity {
             finish();
             return;
         }
+
         // Start countdown timer (1 minute)
-        new CountDownTimer(60000, 1000) {
+        countDownTimer = new CountDownTimer(60000, 1000) {
             public void onTick(long millisUntilFinished) {
                 tim.setText("Time left: " + millisUntilFinished / 1000 + "s");
             }
 
             public void onFinish() {
-                autoSubmit();
+                autoSubmit(); // only runs if not already submitted
             }
         }.start();
 
@@ -97,7 +102,7 @@ public class quiz extends AppCompatActivity {
         if (currentQuestionIndex < questions.length) {
             displayQuestion();
         } else {
-            autoSubmit();
+            autoSubmit(); // manual finish
         }
     }
 
@@ -116,7 +121,7 @@ public class quiz extends AppCompatActivity {
         int checkedRadioButtonId = optionsRadioGroup.getCheckedRadioButtonId();
 
         if (checkedRadioButtonId == -1) {
-            // No option selected → counts as wrong (do nothing)
+            // No option selected → counts as wrong
             return;
         }
 
@@ -128,9 +133,34 @@ public class quiz extends AppCompatActivity {
             scores++;
         }
     }
+
     private void autoSubmit() {
+        if (submitted) return; // prevent duplicate
+        submitted = true;
+
+        if (countDownTimer != null) {
+            countDownTimer.cancel(); // stop timer
+        }
+
         int totalQuestions = questions.length;
         score = (int) ((scores * 100.0f) / totalQuestions);
+        String recommendation;
+
+        if(score >= 80)
+        {
+            recommendation =
+                    "AI Feedback: Excellent understanding of Android Development concepts.";
+        }
+        else if(score >= 60)
+        {
+            recommendation =
+                    "AI Feedback: Good understanding. More practice on Activities, Intents and Layouts is recommended.";
+        }
+        else
+        {
+            recommendation =
+                    "AI Feedback: Revision of Android fundamentals is recommended before retaking the quiz.";
+        }
 
         Dbhelper db = new Dbhelper(quiz.this);
         db.insertOrUpdateResult(username, score);
@@ -139,6 +169,7 @@ public class quiz extends AppCompatActivity {
         Toast.makeText(quiz.this, "Quiz Completed. Score: " + score, Toast.LENGTH_LONG).show();
 
         Intent intent = new Intent(quiz.this, results.class);
+        intent.putExtra("feedback", recommendation);
         startActivity(intent);
         finish();
     }
