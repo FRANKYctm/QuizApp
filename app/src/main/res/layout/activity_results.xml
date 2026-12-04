@@ -44,7 +44,7 @@
         android:background="#DCC6F7"
         app:layout_constraintTop_toBottomOf="@id/tb"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent"/>0
 
     <Button
         android:id="@+id/tb11"

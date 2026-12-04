@@ -86,21 +86,43 @@ public class results extends AppCompatActivity {
         headerRow.addView(scoreHeader);
         tableLayout.addView(headerRow);
 
-        // Data rows
         while (cursor.moveToNext()) {
+
             String username = cursor.getString(0);
             int score = cursor.getInt(1);
+
+            String feedback;
+
+            if(score >= 80)
+            {
+                feedback =
+                        "Excellent understanding of Android Development concepts.";
+            }
+            else if(score >= 60)
+            {
+                feedback =
+                        "Good understanding. More practice on Activities, Intents and Layouts is recommended.";
+            }
+            else
+            {
+                feedback =
+                        "Revision of Android fundamentals is recommended before retaking the quiz.";
+            }
+
+            feedbackText.setText(
+                    "AI Feedback\n\n" + feedback
+            );
 
             TableRow row = new TableRow(this);
 
             TextView userText = new TextView(this);
             userText.setText(username);
-            userText.setPadding(32, 16, 32, 16);
+            userText.setPadding(32,16,32,16);
             userText.setGravity(Gravity.CENTER);
 
             TextView scoreText = new TextView(this);
             scoreText.setText(score + " %");
-            scoreText.setPadding(32, 16, 32, 16);
+            scoreText.setPadding(32,16,32,16);
             scoreText.setGravity(Gravity.CENTER);
 
             row.addView(userText);
@@ -108,7 +130,6 @@ public class results extends AppCompatActivity {
 
             tableLayout.addView(row);
         }
-
         cursor.close();
     }
 }
