@@ -41,6 +41,7 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:hint="Admin Username"
+            android:singleLine="true"
             android:background="@drawable/input_field"/>
 
         <EditText
@@ -49,6 +50,7 @@
             android:layout_height="55dp"
             android:layout_marginTop="16dp"
             android:hint="Admin Password"
+            android:singleLine="true"
             android:inputType="textPassword"
             android:background="@drawable/input_field"/>
 
