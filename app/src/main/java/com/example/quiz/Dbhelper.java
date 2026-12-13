@@ -161,4 +161,67 @@ public class Dbhelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         return db.rawQuery("SELECT username, score FROM " + TABLE_RESULTS + " WHERE username = ?", new String[]{username});
     }
+    public int getTotalUsers()
+    {
+        SQLiteDatabase db = getReadableDatabase();
+
+        Cursor cursor =
+                db.rawQuery(
+                        "SELECT COUNT(*) FROM users",
+                        null);
+
+        int total = 0;
+
+        if(cursor.moveToFirst())
+        {
+            total = cursor.getInt(0);
+        }
+
+        cursor.close();
+
+        return total;
+    }
+
+    public int getHighestScore()
+    {
+        SQLiteDatabase db = getReadableDatabase();
+
+        Cursor cursor =
+                db.rawQuery(
+                        "SELECT MAX(score_percent) FROM quiz_summary",
+                        null);
+
+        int highest = 0;
+
+        if(cursor.moveToFirst())
+        {
+            highest = cursor.getInt(0);
+        }
+
+        cursor.close();
+
+        return highest;
+    }
+
+    public int getAverageScore()
+    {
+        SQLiteDatabase db = getReadableDatabase();
+
+        Cursor cursor =
+                db.rawQuery(
+                        "SELECT AVG(score_percent) FROM quiz_summary",
+                        null);
+
+        int average = 0;
+
+        if(cursor.moveToFirst())
+        {
+            average = cursor.getInt(0);
+        }
+
+        cursor.close();
+
+        return average;
+    }
+
 }

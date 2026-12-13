@@ -5,6 +5,7 @@ import android.database.Cursor;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
@@ -16,12 +17,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+
 public class results extends AppCompatActivity {
 
     private TableLayout tableLayout;
     private Button ex1;
     private Dbhelper dbhelper;
-    private TextView feedbackText;
+    private TextView feedbackText,scoreLabel,levelLabel;
+    private ProgressBar resultProgress;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +41,11 @@ public class results extends AppCompatActivity {
         dbhelper = new Dbhelper(this);
         ex1 = findViewById(R.id.tb11);
         feedbackText = findViewById(R.id.feedback);
+        resultProgress = findViewById(R.id.resultProgress);
+
+        scoreLabel = findViewById(R.id.scoreLabel);
+
+        levelLabel = findViewById(R.id.levelLabel);
         String feedback =
                 getIntent().getStringExtra("feedback");
 
@@ -90,6 +98,30 @@ public class results extends AppCompatActivity {
 
             String username = cursor.getString(0);
             int score = cursor.getInt(1);
+            resultProgress.setProgress(score);
+
+            scoreLabel.setText(score + "%");
+
+            String level;
+
+            if(score >= 85)
+            {
+                level = "EXPERT";
+            }
+            else if(score >= 70)
+            {
+                level = "ADVANCED";
+            }
+            else if(score >= 50)
+            {
+                level = "INTERMEDIATE";
+            }
+            else
+            {
+                level = "BEGINNER";
+            }
+
+            levelLabel.setText(level);
 
             String feedback;
 

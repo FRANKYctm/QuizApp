@@ -20,8 +20,8 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
 
     private EditText usernm,pass;
-    private TextView anim,signup,admin,log;
-    //private Button log;
+    private TextView anim,signup,admin;
+    private Button log;
     private Dbhelper dbhelper;
 
     @Override
@@ -37,7 +37,7 @@ public class MainActivity extends AppCompatActivity {
         usernm = findViewById(R.id.ed1);
         pass = findViewById(R.id.ed2);
         log = findViewById(R.id.go);
-        anim = findViewById(R.id.tv2);
+        //anim = findViewById(R.id.tv2);
         signup = findViewById(R.id.bt2);
         admin = findViewById(R.id.bt3);
 
