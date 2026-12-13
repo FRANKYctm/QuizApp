@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class admin extends AppCompatActivity {
 
    private EditText nm, ps;
-    private Button bt;
+    private Button bt,exit;
     private Dbhelper dbhelper;
 
     @Override
@@ -32,6 +32,7 @@ public class admin extends AppCompatActivity {
         nm = findViewById(R.id.hd2);
         ps = findViewById(R.id.hd3);
         bt = findViewById(R.id.hd4);
+        exit = findViewById(R.id.hd5);
 
         dbhelper = new Dbhelper(this);
 
@@ -40,6 +41,16 @@ public class admin extends AppCompatActivity {
             public void onClick(View v) {
                 String username = nm.getText().toString().trim();
                 String password = ps.getText().toString().trim();
+
+                if (username.isEmpty()) {
+                    nm.setError("Username cannot be empty");
+                    return;
+                }
+
+                if (password.isEmpty()) {
+                    ps.setError("Password cannot be empty");
+                    return;
+                }
 
                 if (dbhelper.validateAdmin(username, password)) {
                     Toast.makeText(admin.this, "Admin login successful", Toast.LENGTH_SHORT).show();
@@ -50,6 +61,19 @@ public class admin extends AppCompatActivity {
                 } else {
                     Toast.makeText(admin.this, "Invalid admin credentials", Toast.LENGTH_SHORT).show();
                 }
+            }
+        });
+        exit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent =
+                        new Intent(
+                                admin.this,
+                                MainActivity.class);
+
+                startActivity(intent);
+
+                finish();
             }
         });
     }
