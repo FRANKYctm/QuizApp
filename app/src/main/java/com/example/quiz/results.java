@@ -23,7 +23,7 @@ public class results extends AppCompatActivity {
     private TableLayout tableLayout;
     private Button ex1;
     private Dbhelper dbhelper;
-    private TextView feedbackText,scoreLabel,levelLabel;
+    private TextView feedbackText,scoreLabel,levelLabel,predictionLabel;
     private ProgressBar resultProgress;
 
     @Override
@@ -46,6 +46,7 @@ public class results extends AppCompatActivity {
         scoreLabel = findViewById(R.id.scoreLabel);
 
         levelLabel = findViewById(R.id.levelLabel);
+        predictionLabel = findViewById(R.id.predictionLabel);
         String feedback =
                 getIntent().getStringExtra("feedback");
 
@@ -122,9 +123,33 @@ public class results extends AppCompatActivity {
             }
 
             levelLabel.setText(level);
+            int prediction = dbhelper.getPredictedScore(username);
+
+            String futureLevel;
+            if(prediction >= 85)
+            {
+                futureLevel = "EXPERT";
+            }
+            else if(prediction >= 70)
+            {
+                futureLevel = "ADVANCED";
+            }
+            else if(prediction >= 50)
+            {
+                futureLevel = "INTERMEDIATE";
+            }
+            else
+            {
+                futureLevel = "BEGINNER";
+            }
+            predictionLabel.setText(
+                    "ML Predicted Next Score: "
+                            + prediction
+                            + "%\nFuture Level: "
+                            + futureLevel);
+
 
             String feedback;
-
             if(score >= 80)
             {
                 feedback =

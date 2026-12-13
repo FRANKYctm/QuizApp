@@ -223,5 +223,70 @@ public class Dbhelper extends SQLiteOpenHelper {
 
         return average;
     }
+    public int getPredictedScore(String username)
+    {
+        SQLiteDatabase db = getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT score_percent FROM quiz_summary WHERE username = ?",
+                new String[]{username});
+
+        int n = 0;
+
+        double sumX = 0;
+        double sumY = 0;
+        double sumXY = 0;
+        double sumX2 = 0;
+
+        while(cursor.moveToNext())
+        {
+            n++;
+
+            double x = n;
+
+            double y =
+                    cursor.getInt(0);
+
+            sumX += x;
+            sumY += y;
+            sumXY += x * y;
+            sumX2 += x * x;
+        }
+
+        cursor.close();
+
+        if(n < 2)
+        {
+            return 0;
+        }
+
+        double slope =
+                ((n * sumXY) -
+                        (sumX * sumY))
+                        /
+                        ((n * sumX2) -
+                                (sumX * sumX));
+
+        double intercept =
+                (sumY -
+                        (slope * sumX))
+                        / n;
+
+        double predictedScore =
+                intercept +
+                        slope * (n + 1);
+
+        if(predictedScore > 100)
+        {
+            predictedScore = 100;
+        }
+
+        if(predictedScore < 0)
+        {
+            predictedScore = 0;
+        }
+
+        return (int) predictedScore;
+    }
 
 }
